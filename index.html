@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Modeldeý Testi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            background: #f8f9fa;
+        }
+        .options {
+            margin: 10px 0;
+        }
+        .options label {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .options label:hover {
+            background: #e9ecef;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .hidden {
+            display: none;
+        }
+        .answers {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+        .user-correct {
+            background: #d4edda;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+        }
+        .user-incorrect {
+            background: #f8d7da;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 4px solid #dc3545;
+        }
+        .correct-answer {
+            color: #155724;
+            font-weight: bold;
+        }
+        .question-number {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>3D Modeldeý Testi</h1>
+        
+        <!-- Сұрақ 1 -->
+        <div class="question">
+            <h3>1. Неліктен басып шығарар алдында соңғы үлгіні тексеру керек?</h3>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> A) Материалды өзгерту үшін</label>
+                <label><input type="radio" name="q1" value="b"> B) Камераны дайындау үшін</label>
+                <label><input type="radio" name="q1" value="c"> C) Тор қателерін, қиылысулар мен үзілістерді болдырмау үшін</label>
+                <label><input type="radio" name="q1" value="d"> D) Беттер санын көбейту үшін</label>
+                <label><input type="radio" name="q1" value="e"> E) Нысанды қайта бояу үшін</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 2 -->
+        <div class="question">
+            <h3>2. Алдын ала басып шығарудан кейінгі модель өлшемі дұрыс болмаса ше?</h3>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> A) Түсін өзгерту</label>
+                <label><input type="radio" name="q2" value="b"> B) Сызықтардың қалыңдығын азайту</label>
+                <label><input type="radio" name="q2" value="c"> C) SketchUp ішіндегі өлшемдерді нақтылау және үлгіні қайта құрастыру</label>
+                <label><input type="radio" name="q2" value="d"> D) Көлеңкелерді орнату</label>
+                <label><input type="radio" name="q2" value="e"> E) Көпбұрыштар санын көбейту</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 3 -->
+        <div class="question">
+            <h3>3. Неліктен ретопология модельді сандық модельдеуден кейін міндетті болып табылады?</h3>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> A) Ультракүлгін сәулеленуді жою үшін</label>
+                <label><input type="radio" name="q3" value="b"> B) Тордың тығыздығын азайту және модельді анимацияға қолайлы ету</label>
+                <label><input type="radio" name="q3" value="c"> C) Шыңдар санын көбейту үшін</label>
+                <label><input type="radio" name="q3" value="d"> D) Материалдың түсін өзгерту үшін</label>
+                <label><input type="radio" name="q3" value="e"> E) Камераның бағытын жақсарту үшін</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 4 -->
+        <div class="question">
+            <h3>4. Мүсіннің бетінде тегіс топология жасау үшін қандай Blender құралы қолданылады?</h3>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> A) Knife Tool (Инструмент «Нож»)</label>
+                <label><input type="radio" name="q4" value="b"> B) Shrinkwrap Modifier (Модификатор «Наложение»)</label>
+                <label><input type="radio" name="q4" value="c"> C) Bevel Tool (Инструмент «Скос» / «Фаска»)</label>
+                <label><input type="radio" name="q4" value="d"> D) Spin Tool (Инструмент «Вращение»)</label>
+                <label><input type="radio" name="q4" value="e"> E) Displace Modifier (Модификатор «Смещение»)</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 5 -->
+        <div class="question">
+            <h3>5. Қылқалам өлшемін бақылаусыз Dyntopo пайдалансаңыз не болады?</h3>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> A) Материал мөлдірлікті өзгертеді</label>
+                <label><input type="radio" name="q5" value="b"> B) Тор біркелкі емес және тым тығыз болады</label>
+                <label><input type="radio" name="q5" value="c"> C) Жарықтандыру түсі өзгереді</label>
+                <label><input type="radio" name="q5" value="d"> D) Анимация жұмысын тоқтатады</label>
+                <label><input type="radio" name="q5" value="e"> E) Нысан UV картасын жоғалтады</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 6 -->
+        <div class="question">
+            <h3>6. Қандай көру режимі ретопологияны жеңілдетеді?</h3>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> A) Wireframe (Каркасный режим)</label>
+                <label><input type="radio" name="q6" value="b"> B) Rendered (Фотореалистичный рендер)</label>
+                <label><input type="radio" name="q6" value="c"> C) Material Preview (Предпросмотр материалов)</label>
+                <label><input type="radio" name="q6" value="d"> D) Solid с затенением (Твёрдый режим с затенением)</label>
+                <label><input type="radio" name="q6" value="e"> E) Sculpt Mode (Режим скульптинга)</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 7 -->
+        <div class="question">
+            <h3>7. Неліктен ретопологиядан кейін ультракүлгін сәулені қайта жасау керек?</h3>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> A) Модификаторлар тарихын тазарту үшін</label>
+                <label><input type="radio" name="q7" value="b"> B) Қалыпты карталарды пісіру үшін оңтайлы аралдарды алу</label>
+                <label><input type="radio" name="q7" value="c"> C) Шыңдардың түсін өзгерту үшін</label>
+                <label><input type="radio" name="q7" value="d"> D) Экспортты жеделдету үшін</label>
+                <label><input type="radio" name="q7" value="e"> E) FOV камерасын үлкейту үшін</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 8 -->
+        <div class="question">
+            <h3>8. Қандай модификатор қисық бойымен элементтерді қайталау арқылы күрделі пішіндер жасауға мүмкіндік береді?</h3>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> A) Solidify (Толщина)</label>
+                <label><input type="radio" name="q8" value="b"> B) Array + Curve (Массив + Кривая)</label>
+                <label><input type="radio" name="q8" value="c"> C) Boolean (Булево)</label>
+                <label><input type="radio" name="q8" value="d"> D) Subdivision (Подразделение поверхности)</label>
+                <label><input type="radio" name="q8" value="e"> E) Multires (Многорезолюционный / Мультирез)</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 9 -->
+        <div class="question">
+            <h3>9. Неліктен модельдеу кезінде Merge by Distance құралын пайдалану керек?</h3>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> A) Мәліметтерді қосу үшін</label>
+                <label><input type="radio" name="q9" value="b"> B) Қайталанатын шыңдарды жою үшін</label>
+                <label><input type="radio" name="q9" value="c"> C) Объектінің көлемін ұлғайту үшін</label>
+                <label><input type="radio" name="q9" value="d"> D) Материалды өзгерту үшін</label>
+                <label><input type="radio" name="q9" value="e"> E) Көлеңке қосу үшін</label>
+            </div>
+        </div>
+
+        <!-- Сұрақ 10 -->
+        <div class="question">
+            <h3>10. Неліктен Boolean артефактілерді жасай алады?</h3>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> A) Жарықтандыру дұрыс реттелмеген</label>
+                <label><input type="radio" name="q10" value="b"> B) Объектілердің нормалары дұрыс емес</label>
+                <label><input type="radio" name="q10" value="c"> C) Қате камера</label>
+                <label><input type="radio" name="q10" value="d"> D) Негізгі кадрлар жоқ</label>
+                <label><input type="radio" name="q10" value="e"> E) Cycles орнына Eevee қолданылады</label>
+            </div>
+        </div>
+
+        <!-- Қалған 22 сұрақты осылай жалғастырыңыз -->
+
+        <button onclick="checkAnswers()">Тестті аяқтау және нәтижені тексеру</button>
+        
+        <div id="result" class="result hidden"></div>
+        
+        <div id="answers" class="answers hidden">
+            <h3>Жауаптарды тексеру:</h3>
+            <div id="answers-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Дұрыс жауаптардың тізімі (32 сұрақ)
+        const correctAnswers = {
+            q1: 'c', q2: 'c', q3: 'b', q4: 'b', q5: 'b',
+            q6: 'a', q7: 'b', q8: 'b', q9: 'b', q10: 'b',
+            // Қалған сұрақтарды осылай жалғастырыңыз
+            q11: 'b', q12: 'b', q13: 'a', q14: 'b', q15: 'b',
+            q16: 'b', q17: 'c', q18: 'b', q19: 'c', q20: 'b',
+            q21: 'b', q22: 'c', q23: 'b', q24: 'b', q25: 'b',
+            q26: 'b', q27: 'c', q28: 'b', q29: 'b', q30: 'a',
+            q31: 'b', q32: 'b'
+        };
+
+        // Жауаптардың толық мәтіндері
+        const answerTexts = {
+            q1: {a: "A) Материалды өзгерту үшін", b: "B) Камераны дайындау үшін", c: "C) Тор қателерін, қиылысулар мен үзілістерді болдырмау үшін", d: "D) Беттер санын көбейту үшін", e: "E) Нысанды қайта бояу үшін"},
+            q2: {a: "A) Түсін өзгерту", b: "B) Сызықтардың қалыңдығын азайту", c: "C) SketchUp ішіндегі өлшемдерді нақтылау және үлгіні қайта құрастыру", d: "D) Көлеңкелерді орнату", e: "E) Көпбұрыштар санын көбейту"},
+            q3: {a: "A) Ультракүлгін сәулеленуді жою үшін", b: "B) Тордың тығыздығын азайту және модельді анимацияға қолайлы ету", c: "C) Шыңдар санын көбейту үшін", d: "D) Материалдың түсін өзгерту үшін", e: "E) Камераның бағытын жақсарту үшін"},
+            q4: {a: "A) Knife Tool (Инструмент «Нож»)", b: "B) Shrinkwrap Modifier (Модификатор «Наложение»)", c: "C) Bevel Tool (Инструмент «Скос» / «Фаска»)", d: "D) Spin Tool (Инструмент «Вращение»)", e: "E) Displace Modifier (Модификатор «Смещение»)"},
+            q5: {a: "A) Материал мөлдірлікті өзгертеді", b: "B) Тор біркелкі емес және тым тығыз болады", c: "C) Жарықтандыру түсі өзгереді", d: "D) Анимация жұмысын тоқтатады", e: "E) Нысан UV картасын жоғалтады"},
+            q6: {a: "A) Wireframe (Каркасный режим)", b: "B) Rendered (Фотореалистичный рендер)", c: "C) Material Preview (Предпросмотр материалов)", d: "D) Solid с затенением (Твёрдый режим с затенением)", e: "E) Sculpt Mode (Режим скульптинга)"},
+            q7: {a: "A) Модификаторлар тарихын тазарту үшін", b: "B) Қалыпты карталарды пісіру үшін оңтайлы аралдарды алу", c: "C) Шыңдардың түсін өзгерту үшін", d: "D) Экспортты жеделдету үшін", e: "E) FOV камерасын үлкейту үшін"},
+            q8: {a: "A) Solidify (Толщина)", b: "B) Array + Curve (Массив + Кривая)", c: "C) Boolean (Булево)", d: "D) Subdivision (Подразделение поверхности)", e: "E) Multires (Многорезолюционный / Мультирез)"},
+            q9: {a: "A) Мәліметтерді қосу үшін", b: "B) Қайталанатын шыңдарды жою үшін", c: "C) Объектінің көлемін ұлғайту үшін", d: "D) Материалды өзгерту үшін", e: "E) Көлеңке қосу үшін"},
+            q10: {a: "A) Жарықтандыру дұрыс реттелмеген", b: "B) Объектілердің нормалары дұрыс емес", c: "C) Қате камера", d: "D) Негізгі кадрлар жоқ", e: "E) Cycles орнына Eevee қолданылады"}
+            // Қалған сұрақтарды осылай жалғастырыңыз
+        };
+
+        function checkAnswers() {
+            let correctCount = 0;
+            const totalQuestions = 32; // Барлық 32 сұрақ
+            const answersList = document.getElementById('answers-list');
+            answersList.innerHTML = '';
+
+            // Әрбір сұрақты тексеру
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = 'q' + i;
+                const selectedAnswer = document.querySelector(input[name="${questionName}"]:checked);
+                const userAnswer = selectedAnswer ? selectedAnswer.value : null;
+                
+                const answerDiv = document.createElement('div');
+                const correctAnswer = correctAnswers[questionName];
+                
+                if (userAnswer === correctAnswer) {
+                    correctCount++;
+                    answerDiv.className = 'user-correct';
+                    answerDiv.innerHTML = `
+                        <div class="question-number">${i}. сұрақ: ДҰРЫС! ✓</div>
+                        <div>Сіздің жауабыңыз: <strong>${answerTexts[questionName] ? answerTexts[questionName][userAnswer] : userAnswer}</strong></div>
+                    `;
+                } else {
+                    answerDiv.className = 'user-incorrect';
+                    const userAnswerText = userAnswer && answerTexts[questionName] ? 
+                        answerTexts[questionName][userAnswer] : 
+                        (userAnswer ? userAnswer.toUpperCase() + ") Таңдалған жауап" : "Жауап берілмеген");
+                    
+                    const correctAnswerText = answerTexts[questionName] ? 
+                        answerTexts[questionName][correctAnswer] : 
+                        correctAnswer.toUpperCase() + ") Дұрыс жауап";
+                    
+                    answerDiv.innerHTML = `
+                        <div class="question-number">${i}. сұрақ: ҚАТЕ! ✗</div>
+                        <div>Сіздің жауабыңыз: <strong>${userAnswerText}</strong></div>
+                        <div class="correct-answer">Дұрыс жауап: ${correctAnswerText}</div>
+                    `;
+                }
+                
+                answersList.appendChild(answerDiv);
+            }
+
+            // Нәтижені көрсету
+            const resultDiv = document.getElementById('result');
+            const percentage = (correctCount / totalQuestions) * 100;
+            
+            resultDiv.textContent = Сіз ${totalQuestions} сұрақтың ${correctCount} дұрыс жауаптадыңыз. Нәтиже: ${percentage.toFixed(1)}%;
+            
+            if (percentage >= 70) {
+                resultDiv.className = 'result success';
+            } else {
+                resultDiv.className = 'result error';
+            }
+            
+            resultDiv.classList.remove('hidden');
+            document.getElementById('answers').classList.remove('hidden');
+            
+            // Нәтижеге скроллдау
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
